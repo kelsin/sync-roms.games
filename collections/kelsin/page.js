@@ -4,7 +4,7 @@
   var tagDefs = data.tags || {};
   var systems = data.systems || {};
   var list = data.collections || [];
-  var hasPaths = list.some(function (c) { return (c.games || []).some(function (g) { return (g.paths || []).length; }); });
+  var hasPaths = list.some(function (c) { return (c.games || []).some(function (g) { return (g.paths || []).length && !(g.urls || []).length; }); });
   var hasArt = list.some(function (c) { return (c.games || []).some(function (g) { return g.img; }); });
   var pressed = new Set();
   var cards = [];
@@ -68,7 +68,7 @@
   function showArt(target, game) {
     artFor = target;
     artImg.style.visibility = "hidden";
-    artImg.src = game.img + "-l.webp";
+    artImg.src = game.img.l;
     artCap.textContent = game.title;
     artPop.hidden = false;
     placeArt();
@@ -229,7 +229,7 @@
         var small = document.createElement("img");
         small.loading = "lazy";
         small.alt = "";
-        small.src = game.img + "-s.webp";
+        small.src = game.img.s;
         thumb.appendChild(small);
         thumb.tabIndex = 0;
         thumb.setAttribute("aria-label", "Box art of " + game.title);
@@ -247,7 +247,23 @@
       row.appendChild(artCell);
     }
     var name = el("td", "");
-    name.appendChild(el("div", "title", game.flag ? game.title + " " + game.flag : game.title));
+    var titleText = game.flag ? game.title + " " + game.flag : game.title;
+    var urls = (game.urls || []).filter(function (u) { return /^https?:\/\//i.test(u); });
+    var titleDiv = el("div", "title", urls.length ? undefined : titleText);
+    if (urls.length) {
+      var main = el("a", "rom-link", titleText);
+      main.href = urls[0];
+      main.rel = "noopener";
+      titleDiv.appendChild(main);
+      urls.slice(1).forEach(function (u, i) {
+        titleDiv.appendChild(document.createTextNode(" "));
+        var more = el("a", "rom-link rom-more", "file " + (i + 2));
+        more.href = u;
+        more.rel = "noopener";
+        titleDiv.appendChild(more);
+      });
+    }
+    name.appendChild(titleDiv);
     name.appendChild(el("div", "sys-inline", systems[game.system] || game.system));
     row.appendChild(name);
     row.appendChild(el("td", "col-system", systems[game.system] || game.system));
@@ -308,6 +324,12 @@
     home.href = data.home;
     var header = document.querySelector("header");
     header.insertBefore(home, header.firstChild);
+  }
+  if (typeof data.games === "string") {
+    var games = el("a", "games-link", "All games \u2192");
+    games.href = data.games;
+    var h = document.querySelector("header");
+    h.insertBefore(games, h.querySelector("h1"));
   }
 
   var grid = document.getElementById("grid");
