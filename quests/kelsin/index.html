@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quests</title>
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body>
+<script src="/nav.js" data-area="quests" data-user="kelsin"></script>
+<div class="wrap">
+  <header><div class="home" id="home"></div><h1>Quests</h1></header>
+  <section class="summary" id="summary" aria-label="Summary"></section>
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-feed" data-view="feed" aria-controls="view-feed">Quests</button>
+    <button type="button" role="tab" id="tab-games" data-view="games" aria-controls="view-games">Games</button>
+    <button type="button" role="tab" id="tab-stats" data-view="stats" aria-controls="view-stats">Breakdown</button>
+  </div>
+  <section id="view-feed" role="tabpanel" aria-labelledby="tab-feed">
+    <div class="bar">
+      <div class="controls">
+        <select id="f-type" aria-label="Filter by quest type"><option value="">Type: all</option></select>
+        <select id="f-system" aria-label="Filter by system"><option value="">System: all</option></select>
+        <select id="f-device" aria-label="Filter by device"><option value="">Device: all</option></select>
+        <button id="clear" type="button">Clear</button>
+      </div>
+      <div class="count" id="count"></div>
+    </div>
+    <ol class="feed" id="feed"></ol>
+  </section>
+  <section id="view-games" role="tabpanel" aria-labelledby="tab-games" hidden>
+    <div class="tablewrap">
+      <table class="games">
+        <thead><tr>
+          <th class="col-art"></th>
+          <th>Game</th>
+          <th class="col-system">System</th>
+          <th class="col-num">Quests</th>
+          <th class="col-num" data-tip="Each quest's credited play, summed over quests: play that counted for two quests counts twice">Time credited (summed over quests)</th>
+          <th class="col-date">Last quest</th>
+        </tr></thead>
+        <tbody id="game-rows"></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="view-stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
+    <div class="stats">
+      <div class="tablewrap">
+        <table class="games breakdown">
+          <thead><tr><th>Type</th><th class="col-num">Quests</th><th class="col-num" data-tip="Each quest's credited play, summed over quests: play that counted for two quests counts twice">Time credited (summed over quests)</th></tr></thead>
+          <tbody id="by-type"></tbody>
+        </table>
+      </div>
+      <div class="tablewrap">
+        <table class="games breakdown">
+          <thead><tr><th>Device</th><th class="col-num">Quests</th><th class="col-num" data-tip="Each quest's credited play, summed over quests: play that counted for two quests counts twice">Time credited (summed over quests)</th></tr></thead>
+          <tbody id="by-device"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <footer class="credit" id="credit" hidden></footer>
+</div>
+<!-- The page's data, filled in by `sync-roms site publish`; empty in the repo. -->
+<script type="application/json" id="page-data">{"systems": [["fbneo", "FinalBurn Neo"], ["gb", "Game Boy"]], "sprites": {"fbneo": "https://art.sync-roms.games/0b00d1f744a8ac52/arcade.png", "gb": "https://art.sync-roms.games/84d5e75e51305d16/gb.png"}, "devices": [["0", "rg35xxh"]], "types": [["play_time", "Play time"], ["game_time", "Game time"], ["new_game", "New game"]], "summary": {"done": 4, "seconds": 6965, "first": 1796715141, "last": 1796774767, "types": [[1, 2096], [2, 2773], [1, 2096]], "devices": [[1, 677]]}, "quests": [{"ty": 1, "t": "Mega Man : Dr. Wily's Revenge", "s": 1, "d": 0, "at": 1796774767, "from": 1796715141, "tg": 600, "cr": [["Mega Man : Dr. Wily's Revenge", 677]], "img": {"s": "https://art.sync-roms.games/02a10dc11d87be6e/790a52a292175837-s.webp", "l": "https://art.sync-roms.games/141eca35771d90bb/790a52a292175837-l.webp"}}, {"ty": 0, "t": null, "at": 1796715141, "from": 1796700249, "tg": 1800, "cr": [["Shanghai III", 2096]]}, {"ty": 1, "t": "Shanghai III", "s": 0, "at": 1796715141, "from": 1796700249, "tg": 600, "cr": [["Shanghai III", 2096]], "img": {"s": "https://art.sync-roms.games/e81bbec7ff7f65f4/91fe5f1d368dd2dd-s.webp", "l": "https://art.sync-roms.games/3df245fdc189b6a3/91fe5f1d368dd2dd-l.webp"}}, {"ty": 2, "t": null, "at": 1796715141, "from": 1796700249, "tg": 1200, "cr": [["Shanghai III", 2096]]}], "games": [{"t": "Shanghai III", "n": 3, "sec": 6288, "last": 1796715141, "s": 0, "img": {"s": "https://art.sync-roms.games/e81bbec7ff7f65f4/91fe5f1d368dd2dd-s.webp", "l": "https://art.sync-roms.games/3df245fdc189b6a3/91fe5f1d368dd2dd-l.webp"}}, {"t": "Mega Man : Dr. Wily's Revenge", "n": 1, "sec": 677, "last": 1796774767, "s": 1, "img": {"s": "https://art.sync-roms.games/02a10dc11d87be6e/790a52a292175837-s.webp", "l": "https://art.sync-roms.games/141eca35771d90bb/790a52a292175837-l.webp"}}], "credit": {"text": "Game art from ScreenScraper", "url": "https://www.screenscraper.fr/"}}</script>
+<script src="page.js"></script>
+</body>
+</html>
